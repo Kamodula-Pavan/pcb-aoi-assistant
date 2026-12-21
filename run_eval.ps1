@@ -14,13 +14,13 @@ if ($gpu) {
   $main = "qwen3-vl:8b-instruct-q4_K_M"; $per = 25
   ollama pull $main; ollama pull qwen3-vl:8b-instruct-q8_0; ollama pull qwen3-vl:4b-instruct
 } else {
-  $main = "qwen3-vl:4b-instruct"; $per = 6
+  $main = "qwen3-vl:4b-instruct"; $per = 5
   ollama pull $main
 }
 Step "Detector check (CPU, about 1 minute)" { & $py eval\score_detector.py }
 Step "Prompt study: 4 prompts on $(7*$per) findings with $main" { & $py eval\score_reports.py --model $main --per-class $per }
 Step "Assistant: 50 questions with $main" { & $py eval\score_assistant.py --model $main }
-Step "Speed: $main" { & $py eval\bench_llm.py --model $main --n $(if ($gpu) {20} else {5}) --concurrency $(if ($gpu) {4} else {1}) }
+Step "Speed: $main" { & $py eval\bench_llm.py --model $main --n $(if ($gpu) {20} else {3}) --concurrency $(if ($gpu) {4} else {1}) }
 if ($gpu) {
   Step "Speed: 8-bit" { & $py eval\bench_llm.py --model qwen3-vl:8b-instruct-q8_0 --n 20 --concurrency 4 }
   Step "Speed: 4B" { & $py eval\bench_llm.py --model qwen3-vl:4b-instruct --n 20 --concurrency 4 }
