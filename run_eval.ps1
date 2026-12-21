@@ -1,20 +1,36 @@
-# Runs every model experiment on your GPU and writes eval/results/*.json.
-# Ollama must be running. About 1-2 hours on an RTX-class GPU.
+# Runs every model experiment and zips eval\results for you to send back.
+#   powershell -ExecutionPolicy Bypass -File .\run_eval.ps1
+# With an NVIDIA GPU: full run (about 1-2 hours). Without one: a smaller run on the 4B model (a few hours on a laptop CPU).
 $py = ".\.venv\Scripts\python.exe"
 $env:PYTHONPATH = "."
-ollama pull qwen3-vl:8b-instruct-q4_K_M
-ollama pull qwen3-vl:8b-instruct-q8_0
-ollama pull qwen3-vl:4b-instruct
-# 1. prompt study: 4 prompt variants x 175 findings (25 per class + 25 false alarms)
-& $py eval\score_reports.py --model qwen3-vl:8b-instruct-q4_K_M --per-class 25
-# 2. assistant: 50 questions, English and Chinese
-& $py eval\score_assistant.py --model qwen3-vl:8b-instruct-q4_K_M
-# 3. speed and size: 4-bit vs 8-bit, and a smaller 4B model
-foreach ($m in "qwen3-vl:8b-instruct-q4_K_M", "qwen3-vl:8b-instruct-q8_0", "qwen3-vl:4b-instruct") {
-  & $py eval\bench_llm.py --model $m --n 20 --concurrency 4
+$gpu = (Get-Command nvidia-smi -ErrorAction SilentlyContinue) -and ((nvidia-smi -L) -match "GPU")
+$start = Get-Date
+function Step($name, [scriptblock]$cmd) {
+  Write-Host "`n== $name ==  ($((Get-Date).ToString('HH:mm')))" -ForegroundColor Cyan
+  & $cmd
+  if ($LASTEXITCODE) { Write-Host "Step failed, continuing with the next one." -ForegroundColor Yellow }
 }
-# 4. the best prompt on the other models, for the size comparison
-& $py eval\score_reports.py --model qwen3-vl:8b-instruct-q8_0 --per-class 25 --variants v4_reference_detector
-& $py eval\score_reports.py --model qwen3-vl:4b-instruct --per-class 25 --variants v4_reference_detector
-& $py eval\score_assistant.py --model qwen3-vl:4b-instruct
-Write-Host "Done. Zip the eval\results folder and send it back."
+if ($gpu) {
+  $main = "qwen3-vl:8b-instruct-q4_K_M"; $per = 25
+  ollama pull $main; ollama pull qwen3-vl:8b-instruct-q8_0; ollama pull qwen3-vl:4b-instruct
+} else {
+  $main = "qwen3-vl:4b-instruct"; $per = 6
+  ollama pull $main
+}
+Step "Detector check (CPU, about 1 minute)" { & $py eval\score_detector.py }
+Step "Prompt study: 4 prompts on $(7*$per) findings with $main" { & $py eval\score_reports.py --model $main --per-class $per }
+Step "Assistant: 50 questions with $main" { & $py eval\score_assistant.py --model $main }
+Step "Speed: $main" { & $py eval\bench_llm.py --model $main --n $(if ($gpu) {20} else {5}) --concurrency $(if ($gpu) {4} else {1}) }
+if ($gpu) {
+  Step "Speed: 8-bit" { & $py eval\bench_llm.py --model qwen3-vl:8b-instruct-q8_0 --n 20 --concurrency 4 }
+  Step "Speed: 4B" { & $py eval\bench_llm.py --model qwen3-vl:4b-instruct --n 20 --concurrency 4 }
+  Step "Best prompt, 8-bit" { & $py eval\score_reports.py --model qwen3-vl:8b-instruct-q8_0 --per-class $per --variants v4_reference_detector }
+  Step "Best prompt, 4B" { & $py eval\score_reports.py --model qwen3-vl:4b-instruct --per-class $per --variants v4_reference_detector }
+  Step "Assistant, 4B" { & $py eval\score_assistant.py --model qwen3-vl:4b-instruct }
+}
+# record the hardware so the numbers can be reported honestly
+$hw = [ordered]@{ cpu = (Get-CimInstance Win32_Processor).Name; ram_gb = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
+  gpu = $(if ($gpu) { (nvidia-smi --query-gpu=name,memory.total --format=csv,noheader) } else { "none (CPU only)" }); ollama = (ollama --version) }
+$hw | ConvertTo-Json | Out-File eval\results\hardware.json -Encoding utf8
+Compress-Archive -Path eval\results\* -DestinationPath circuit-review-results.zip -Force
+Write-Host "`nDone in $([math]::Round(((Get-Date) - $start).TotalMinutes)) minutes. Send circuit-review-results.zip back in the chat." -ForegroundColor Green

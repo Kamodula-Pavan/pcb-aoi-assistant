@@ -92,7 +92,13 @@ def main():
     for v in a.variants.split(","):
         preds, valid, secs = [], 0, []
         for it, png in zip(items, panels):
-            rr = generate_report(llm, png, v, it["detector_label"], it["detector_score"], it["evidence"])
+            try:
+                rr = generate_report(llm, png, v, it["detector_label"], it["detector_score"], it["evidence"])
+            except Exception as e:  # keep going if one call times out
+                from copilot.reporter import ReportResult
+                rr = ReportResult(None, f"error: {e}", False, 0.0)
+            if len(preds) % 10 == 0:
+                print(f"  {v}: {len(preds)}/{len(items)}", flush=True)
             secs.append(rr.seconds)
             valid += rr.valid
             pred = rr.report.defect_type if rr.valid else "invalid"

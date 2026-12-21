@@ -93,7 +93,12 @@ def main():
     qs = [json.loads(line) for line in Path(a.questions).read_text(encoding="utf-8").splitlines() if line.strip()]
     rows = []
     for q in qs:
-        rows.append(score(q, bot.ask(q["question"]), store))
+        try:
+            res = bot.ask(q["question"])
+        except Exception as e:  # keep going if one call times out
+            from copilot.assistant import AssistantResult
+            res = AssistantResult(f"error: {e}", [], False, {}, [], valid_json=False)
+        rows.append(score(q, res, store))
         print(f"{q['id']} {q['kind']:12s} correct={rows[-1]['correct']} cited={rows[-1]['cited']}")
     summary = summarize(rows)
     tag = llm.model.replace(":", "_").replace("/", "_")
