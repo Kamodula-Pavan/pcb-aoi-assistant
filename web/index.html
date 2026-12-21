@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Review</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span>Circuit Review <small>PCB inspection with a VLM reviewer and a cited assistant</small></div>
+  <nav>
+    <button data-tab="inspect" class="on">Inspect</button>
+    <button data-tab="ask">Assistant</button>
+    <button data-tab="log">Log &amp; results</button>
+  </nav>
+  <div id="status" class="status">checking model…</div>
+</header>
+
+<main>
+<section id="inspect" class="tab on">
+  <div class="toolbar">
+    <label>Sample board <select id="sample"></select></label>
+    <span class="or">or upload</span>
+    <label class="file">Tested <input type="file" id="ftest" accept="image/*"></label>
+    <label class="file">Reference <input type="file" id="ftemp" accept="image/*"></label>
+    <label>Line <select id="line"><option>L1</option><option>L2</option><option>L3</option></select></label>
+    <button id="run" class="primary">Inspect board</button>
+  </div>
+  <div class="grid">
+    <div class="viewer">
+      <canvas id="canvas" width="640" height="640"></canvas>
+      <div class="legend"><span class="sev critical">critical</span><span class="sev major">major</span><span class="sev minor">minor</span></div>
+    </div>
+    <div class="side">
+      <h3>Findings <span id="count" class="muted"></span></h3>
+      <ol id="findings" class="findings"></ol>
+      <div id="detail" class="detail hidden">
+        <img id="panel" alt="tested, reference and change map">
+        <div class="row">
+          <label>Prompt <select id="variant">
+            <option value="v4_reference_detector">v4 reference + detector evidence</option>
+            <option value="v3_reference">v3 reference panels</option>
+            <option value="v2_definitions">v2 definitions</option>
+            <option value="v1_basic">v1 basic</option>
+          </select></label>
+          <button id="describe" class="primary">Write report</button>
+        </div>
+        <div id="report"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ask" class="tab">
+  <form id="askform" class="askbar">
+    <input id="question" placeholder="Ask about procedures or the defect log, in English or 中文" autocomplete="off">
+    <button class="primary">Ask</button>
+  </form>
+  <div class="examples">
+    <button>When must the line be stopped because of open circuits?</button>
+    <button>Which production line has the most defects?</button>
+    <button>短路去除後需要做什麼測試？</button>
+    <button>What reflow temperature should we use?</button>
+  </div>
+  <div id="answer"></div>
+</section>
+
+<section id="log" class="tab">
+  <div class="cols">
+    <div><h3>Defects by type <span class="muted">(demo log: real detector output, simulated line and time)</span></h3><div id="bars"></div></div>
+    <div><h3>Recent inspections</h3><table id="recent"></table></div>
+  </div>
+  <h3>Measured results</h3>
+  <div id="results"></div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

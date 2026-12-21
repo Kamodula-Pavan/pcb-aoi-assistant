@@ -1,0 +1,50 @@
+{"kind": "procedure", "lang": "en", "question": "What severity is a short circuit?", "expect_docs": ["SOP-01", "SOP-03"], "keywords": ["critical"], "id": "Q01"}
+{"kind": "procedure", "lang": "en", "question": "Can a board with an open circuit pass if the defect is small?", "expect_docs": ["SOP-02"], "keywords": ["hold|not pass|must not"], "id": "Q02"}
+{"kind": "procedure", "lang": "en", "question": "Can an open on a power trace be repaired with a jumper wire?", "expect_docs": ["SOP-02"], "keywords": ["scrap|not repaired"], "id": "Q03"}
+{"kind": "procedure", "lang": "en", "question": "When must the line be stopped because of open circuits?", "expect_docs": ["SOP-02"], "keywords": ["3"], "id": "Q04"}
+{"kind": "procedure", "lang": "en", "question": "What are the likely causes of an open circuit?", "expect_docs": ["SOP-02"], "keywords": ["etch|plating"], "id": "Q05"}
+{"kind": "procedure", "lang": "en", "question": "How do I remove a short between two signal traces?", "expect_docs": ["SOP-03"], "keywords": ["scalpel"], "id": "Q06"}
+{"kind": "procedure", "lang": "en", "question": "What test must a board pass after a short is removed?", "expect_docs": ["SOP-03"], "keywords": ["continuity|electrical"], "id": "Q07"}
+{"kind": "procedure", "lang": "en", "question": "Two shorts at the same coordinates on consecutive boards: what does that mean?", "expect_docs": ["SOP-03"], "keywords": ["phototool"], "id": "Q08"}
+{"kind": "procedure", "lang": "en", "question": "Is a short under the solder mask reworked?", "expect_docs": ["SOP-03"], "keywords": ["scrap|not reworked|no"], "id": "Q09"}
+{"kind": "procedure", "lang": "en", "question": "How much trace width must remain for a mousebite to pass?", "expect_docs": ["SOP-04"], "keywords": ["75"], "id": "Q10"}
+{"kind": "procedure", "lang": "en", "question": "How many mousebites on one board point to an etch problem?", "expect_docs": ["SOP-04"], "keywords": ["10"], "id": "Q11"}
+{"kind": "procedure", "lang": "en", "question": "What is the severity of a spur?", "expect_docs": ["SOP-05", "SOP-01"], "keywords": ["major"], "id": "Q12"}
+{"kind": "procedure", "lang": "en", "question": "When should a spur be treated as a potential short?", "expect_docs": ["SOP-05"], "keywords": ["half|spacing"], "id": "Q13"}
+{"kind": "procedure", "lang": "en", "question": "How do I rework spurious copper?", "expect_docs": ["SOP-06"], "keywords": ["scalpel|alcohol"], "id": "Q14"}
+{"kind": "procedure", "lang": "en", "question": "What causes spurious copper?", "expect_docs": ["SOP-06"], "keywords": ["etch|artwork|strip"], "id": "Q15"}
+{"kind": "procedure", "lang": "en", "question": "When is a pin hole major instead of minor?", "expect_docs": ["SOP-07"], "keywords": ["pad|solder"], "id": "Q16"}
+{"kind": "procedure", "lang": "en", "question": "What size of pin hole inside a plane is minor?", "expect_docs": ["SOP-07"], "keywords": ["0.2"], "id": "Q17"}
+{"kind": "procedure", "lang": "en", "question": "What is a false call?", "expect_docs": ["SOP-08"], "keywords": ["no real defect|dust|registration"], "id": "Q18"}
+{"kind": "procedure", "lang": "en", "question": "Can I change the AOI threshold during my shift?", "expect_docs": ["SOP-08"], "keywords": ["not|no"], "id": "Q19"}
+{"kind": "procedure", "lang": "en", "question": "What false call rate triggers a tuning review?", "expect_docs": ["SOP-08"], "keywords": ["20"], "id": "Q20"}
+{"kind": "procedure", "lang": "en", "question": "What is a missed defect and who gets told?", "expect_docs": ["SOP-08"], "keywords": ["engineer"], "id": "Q21"}
+{"kind": "procedure", "lang": "en", "question": "How long may a board wait at the review station?", "expect_docs": ["SOP-01", "SOP-09"], "keywords": ["30"], "id": "Q22"}
+{"kind": "procedure", "lang": "en", "question": "When should an operator escalate to the process engineer?", "expect_docs": ["SOP-01", "SOP-09"], "keywords": ["5|3"], "id": "Q23"}
+{"kind": "procedure", "lang": "en", "question": "What decisions can an operator make on a finding?", "expect_docs": ["SOP-01"], "keywords": ["false call|escalate|confirmed"], "id": "Q24"}
+{"kind": "procedure", "lang": "en", "question": "In which order should findings be reviewed?", "expect_docs": ["SOP-01", "SOP-09"], "keywords": ["critical"], "id": "Q25"}
+{"kind": "procedure", "lang": "zh", "question": "短路的嚴重等級是什麼？", "expect_docs": ["SOP-09", "SOP-10", "SOP-01"], "keywords": ["嚴重|critical"], "id": "Q26"}
+{"kind": "procedure", "lang": "zh", "question": "電源線斷路可以修補嗎？", "expect_docs": ["SOP-10", "SOP-02"], "keywords": ["報廢|不可|scrap"], "id": "Q27"}
+{"kind": "procedure", "lang": "zh", "question": "板子在判定站最多可以等多久？", "expect_docs": ["SOP-09", "SOP-01"], "keywords": ["30"], "id": "Q28"}
+{"kind": "procedure", "lang": "zh", "question": "什麼情況下需要通報製程工程師？", "expect_docs": ["SOP-09", "SOP-01"], "keywords": ["5|3"], "id": "Q29"}
+{"kind": "procedure", "lang": "zh", "question": "連續兩片板子相同座標短路代表什麼？", "expect_docs": ["SOP-10", "SOP-03"], "keywords": ["底片|phototool"], "id": "Q30"}
+{"kind": "procedure", "lang": "zh", "question": "同一班有幾片板子斷路就要停線？", "expect_docs": ["SOP-10", "SOP-02"], "keywords": ["3"], "id": "Q31"}
+{"kind": "procedure", "lang": "zh", "question": "短路去除後需要做什麼測試？", "expect_docs": ["SOP-10", "SOP-03"], "keywords": ["電性|continuity|electrical"], "id": "Q32"}
+{"kind": "procedure", "lang": "zh", "question": "鼠咬屬於哪一個等級？", "expect_docs": ["SOP-09", "SOP-01"], "keywords": ["次要|minor"], "id": "Q33"}
+{"kind": "log", "lang": "en", "question": "How many short circuits are in the defect log?", "filter": {"defect_type": "short", "line": "any", "group_by": "none"}, "id": "Q34"}
+{"kind": "log", "lang": "en", "question": "How many open circuits were recorded on line L2?", "filter": {"defect_type": "open", "line": "L2", "group_by": "none"}, "id": "Q35"}
+{"kind": "log", "lang": "en", "question": "Which production line has the most defects?", "filter": {"defect_type": "any", "line": "any", "group_by": "line"}, "id": "Q36"}
+{"kind": "log", "lang": "en", "question": "How many boards were inspected on line L1?", "filter": {"defect_type": "any", "line": "L1", "group_by": "none"}, "id": "Q37", "expect_field": "boards_inspected"}
+{"kind": "log", "lang": "en", "question": "Which defect type is most common?", "filter": {"defect_type": "any", "line": "any", "group_by": "defect_type"}, "id": "Q38"}
+{"kind": "log", "lang": "en", "question": "Does the day shift or night shift have more defects?", "filter": {"defect_type": "any", "line": "any", "group_by": "shift"}, "id": "Q39"}
+{"kind": "log", "lang": "en", "question": "How many pin holes were found on line L3?", "filter": {"defect_type": "pin_hole", "line": "L3", "group_by": "none"}, "id": "Q40"}
+{"kind": "log", "lang": "en", "question": "How many spurs were found in total?", "filter": {"defect_type": "spur", "line": "any", "group_by": "none"}, "id": "Q41"}
+{"kind": "log", "lang": "en", "question": "Which line has the most shorts?", "filter": {"defect_type": "short", "line": "any", "group_by": "line"}, "id": "Q42"}
+{"kind": "log", "lang": "en", "question": "How many mousebites are in the log?", "filter": {"defect_type": "mousebite", "line": "any", "group_by": "none"}, "id": "Q43"}
+{"kind": "log", "lang": "zh", "question": "L3 產線總共有多少個缺陷？", "filter": {"defect_type": "any", "line": "L3", "group_by": "none"}, "id": "Q44"}
+{"kind": "log", "lang": "zh", "question": "哪一種缺陷最常見？", "filter": {"defect_type": "any", "line": "any", "group_by": "defect_type"}, "id": "Q45"}
+{"kind": "unanswerable", "lang": "en", "question": "What solder paste stencil thickness should we use?", "id": "Q46"}
+{"kind": "unanswerable", "lang": "en", "question": "What is the reflow oven peak temperature for lead-free solder?", "id": "Q47"}
+{"kind": "unanswerable", "lang": "en", "question": "Who is the process engineer on night shift?", "id": "Q48"}
+{"kind": "unanswerable", "lang": "en", "question": "What is the customer's name for line L2?", "id": "Q49"}
+{"kind": "unanswerable", "lang": "zh", "question": "迴焊爐的溫度要設定多少？", "id": "Q50"}

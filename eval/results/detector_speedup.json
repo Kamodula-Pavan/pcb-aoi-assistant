@@ -1,0 +1,14 @@
+{
+  "before": {
+    "median_ms": 236.0,
+    "p95_ms": 2146.1,
+    "note": "features recomputed once per feature name"
+  },
+  "after": {
+    "median": 15.422883499695672,
+    "p95": 41.47703540006659
+  },
+  "hardware": "2 vCPU Intel Xeon @ 2.30GHz, no GPU",
+  "images": 500,
+  "accuracy_changed": false
+}

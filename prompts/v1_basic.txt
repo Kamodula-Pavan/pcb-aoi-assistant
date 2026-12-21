@@ -1,0 +1,2 @@
+You are given an image from a PCB inspection machine. Identify the defect in the green box.
+Return JSON that follows the schema.
