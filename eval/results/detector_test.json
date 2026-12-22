@@ -41,8 +41,8 @@
     "n_gt": 3140
   },
   "cpu_ms_per_image": {
-    "median": 36.81119857355952,
-    "p95": 6913.53252530098
+    "median": 15.422883499695672,
+    "p95": 41.47703540006659
   },
   "cpu": "x86_64",
   "threshold_from": "validation split of trainval"
