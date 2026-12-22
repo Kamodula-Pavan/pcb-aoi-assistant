@@ -46,7 +46,7 @@ Where it misses: the candidate stage reaches 3,081 of the 3,140 test defects (98
 
 ### VLM reports, assistant and model speed
 
-*Waiting for the GPU run.* The scripts are written and tested; the numbers will be filled in from `eval/results/` after `run_eval.ps1` runs on an RTX-class GPU.
+*Waiting for the GPU run.* The scripts are written and tested; the numbers will be filled in from `eval/results/` after `run_server.sh` finishes on an RTX 5080.
 
 | Experiment | Script | What it measures |
 |---|---|---|
@@ -78,6 +78,8 @@ All four use the same image and the same schema, so the comparison isolates the 
 ```
 
 **Linux / WSL:** `./setup.sh`, then `.venv/bin/python -m copilot serve`.
+
+**Linux GPU server, no sudo:** `bash run_server.sh` installs everything inside the project folder (a private Ollama on port 11435), runs every experiment and releases the GPU when it ends.
 
 **Docker with an NVIDIA GPU:** `docker compose up --build`, then `docker compose exec ollama ollama pull qwen3-vl:8b-instruct-q4_K_M`.
 
