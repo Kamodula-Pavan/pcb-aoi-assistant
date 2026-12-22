@@ -45,5 +45,5 @@ cpu = next((l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.start
 json.dump({"gpu": gpu, "cpu": cpu, "ollama": subprocess.run([".ollama/bin/ollama", "--version"], capture_output=True, text=True).stdout.strip()},
           open("eval/results/hardware.json", "w"), indent=2)
 PY
-tar -czf circuit-review-results.tgz eval/results
-log "Done. Results in eval/results and circuit-review-results.tgz"
+tar -czf pcb-aoi-assistant-results.tgz eval/results
+log "Done. Results in eval/results and pcb-aoi-assistant-results.tgz"

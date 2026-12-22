@@ -16,7 +16,7 @@ def png(path):
 
 def test_health_and_index():
     assert client.get("/api/health").json()["ok"]
-    assert "Circuit Review" in client.get("/").text
+    assert "PCB-AOI Assistant" in client.get("/").text
 
 
 def test_inspect_upload_then_report():

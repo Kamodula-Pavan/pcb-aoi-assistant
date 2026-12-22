@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = Path(os.getenv("COPILOT_DATA", ROOT / "data_deeppcb"))
 MODEL = Path(os.getenv("COPILOT_DETECTOR", ROOT / "models" / "detector.joblib"))
 
-app = FastAPI(title="Circuit Review", version="0.2.0")
+app = FastAPI(title="PCB-AOI Assistant", version="0.2.0")
 store = Store(os.getenv("COPILOT_DB", ROOT / "data" / "defect_log.sqlite"))
 detector = Detector.load(str(MODEL))
 threshold = json.loads(MODEL.with_suffix(".json").read_text())["score_threshold"]

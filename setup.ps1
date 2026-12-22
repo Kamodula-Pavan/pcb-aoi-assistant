@@ -1,7 +1,7 @@
 # Windows setup. From the project folder in PowerShell run:
 #   powershell -ExecutionPolicy Bypass -File .\setup.ps1
 $ErrorActionPreference = "Stop"
-Write-Host "== Circuit Review setup ==" -ForegroundColor Cyan
+Write-Host "== PCB-AOI Assistant setup ==" -ForegroundColor Cyan
 
 # 1. Python 3.10+
 $py = (Get-Command python -ErrorAction SilentlyContinue)

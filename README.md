@@ -1,8 +1,8 @@
-# Circuit Review
+# PCB-AOI Assistant
 
-**PCB inspection that finds defects, explains them, and answers questions about them.**
+**Automated optical inspection (AOI) for printed circuit boards: it finds defects, explains them with a vision-language model, and answers operators' questions with cited sources.**
 
-Circuit Review compares each bare board with a known-good reference to find defects. A local vision-language model writes a structured report for each finding, and an assistant answers operators' questions from the factory procedures and the defect log, citing its sources. Everything runs on your own machine with open models.
+PCB-AOI Assistant compares each bare board with a known-good reference to find defects. A local vision-language model writes a structured report for each finding, and an assistant answers operators' questions from the factory procedures and the defect log, citing its sources. Everything runs on your own machine with open models.
 
 ![Inspect view](docs/img/inspect.png)
 

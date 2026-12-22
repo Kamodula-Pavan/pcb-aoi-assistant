@@ -32,5 +32,5 @@ if ($gpu) {
 $hw = [ordered]@{ cpu = (Get-CimInstance Win32_Processor).Name; ram_gb = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
   gpu = $(if ($gpu) { (nvidia-smi --query-gpu=name,memory.total --format=csv,noheader) } else { "none (CPU only)" }); ollama = (ollama --version) }
 $hw | ConvertTo-Json | Out-File eval\results\hardware.json -Encoding utf8
-Compress-Archive -Path eval\results\* -DestinationPath circuit-review-results.zip -Force
-Write-Host "`nDone in $([math]::Round(((Get-Date) - $start).TotalMinutes)) minutes. Send circuit-review-results.zip back in the chat." -ForegroundColor Green
+Compress-Archive -Path eval\results\* -DestinationPath pcb-aoi-assistant-results.zip -Force
+Write-Host "`nDone in $([math]::Round(((Get-Date) - $start).TotalMinutes)) minutes. Send pcb-aoi-assistant-results.zip back in the chat." -ForegroundColor Green
